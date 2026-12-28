@@ -1,13 +1,10 @@
 {
   "courses": [
     {
-      "name": "Mecánica Cuántica II",
+      "name": "Solid-State Physics I",
       "code": "21.06433",
-      "semester": "",
-      "description": "",
-      "syllabus": "",
-      "slides": [],
-      "tasks": []
+      "semester": "2027-I",
+      "syllabus": "/efracio-academic/courses/files/Silabo-solido3.pdf"
     }
   ]
 }
