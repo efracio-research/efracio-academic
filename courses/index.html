@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursos | Efracio Mamani Flores</title>
+<style>
+body{margin:0;background:#071c20;color:#f0f7f5;font:18px/1.7 Inter,system-ui,Segoe UI,sans-serif}
+main{width:min(1120px,92%);margin:auto;padding:30px 0 60px}a{color:#2dd4bf}
+.card{background:#102e34;border:1px solid #315158;border-radius:12px;padding:24px;margin-bottom:18px}
+.tag{color:#c9aa71;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h2{margin:4px 0 8px}h3{margin:18px 0 4px;font-size:18px}ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body><main>
+<a href="../">← Perfil académico</a>
+<h1>Cursos</h1>
+<div id="list">Cargando…</div>
+</main>
+<script>
+function el(tag, text, cls) {
+  var e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function link(label, url) {
+  var a = el('a', label);
+  a.href = url;
+  a.setAttribute('download', '');
+  return a;
+}
+function section(card, title, items) {
+  items = (items || []).filter(function (i) { return i.file; });
+  if (!items.length) return;
+  card.appendChild(el('h3', title));
+  var ul = el('ul');
+  items.forEach(function (i) {
+    var li = el('li');
+    li.appendChild(link(i.title || 'Descargar', i.file));
+    if (i.due) li.appendChild(document.createTextNode(' · Entrega: ' + i.due));
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+}
+fetch('courses.json', { cache: 'no-cache' })
+  .then(function (r) { return r.json(); })
+  .then(function (data) {
+    var list = document.getElementById('list');
+    list.textContent = '';
+    (data.courses || []).forEach(function (c) {
+      var card = el('article', '', 'card');
+      card.appendChild(el('div', [c.code, c.semester].filter(Boolean).join(' · '), 'tag'));
+      card.appendChild(el('h2', c.name));
+      if (c.description) card.appendChild(el('p', c.description));
+      if (c.syllabus) card.appendChild(link('Descargar sílabo', c.syllabus));
+      section(card, 'Diapositivas', c.slides);
+      section(card, 'Tareas', c.tasks);
+      list.appendChild(card);
+    });
+  })
+  .catch(function () { document.getElementById('list').textContent = 'No se pudo cargar la lista de cursos.'; });
+</script>
+</body>
+</html>
