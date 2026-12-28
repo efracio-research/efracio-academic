@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administración · EFRACIO ACADEMIC</title>
+<style>
+:root{--bg:#071c20;--panel:#102e34;--line:#285057;--ink:#eff7f5;--muted:#a8bfbd;--accent:#2dd4bf;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+header{padding:28px max(22px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);background:#0b252a}
+header small{color:var(--accent);letter-spacing:.16em;font-weight:700}h1{margin:8px 0 2px;font-size:clamp(24px,4vw,36px)}header p,.hint{color:var(--muted);margin:0}
+main{max-width:1080px;margin:26px auto;padding:0 20px 60px}.login{max-width:480px;margin:50px auto;background:var(--panel);border:1px solid var(--line);padding:26px;border-radius:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}h2{margin:0 0 16px;font-size:20px;color:var(--accent)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}label{display:block;color:var(--muted);font-size:13px;font-weight:650}textarea,input{display:block;width:100%;margin-top:6px;border:1px solid #42646a;border-radius:9px;background:#071f24;color:var(--ink);padding:11px;font:15px/1.45 inherit;resize:vertical}textarea:focus,input:focus{outline:2px solid var(--accent);border-color:transparent}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:750;cursor:pointer;margin:5px 7px 5px 0;background:var(--accent);color:#062126}button.secondary{background:#23454b;color:var(--ink)}button.warn{background:#6b3434;color:white}.toolbar{position:sticky;bottom:0;background:#071c20ee;border-top:1px solid var(--line);padding:14px max(20px,calc((100% - 1080px)/2));backdrop-filter:blur(10px)}
+#app{display:none}.status{color:var(--accent);font-size:14px;margin-left:8px}.notice{background:#332b1a;border:1px solid #806b3a;color:#f3dfaa;padding:14px;border-radius:10px;margin:16px 0}
+</style></head><body>
+<header><small>EFRACIO ACADEMIC</small><h1>Administración del sitio</h1><p>Panel privado de gestión académica</p></header>
+<main>
+<div id="login" class="login"><h2>Acceso de prueba</h2><p class="hint">Este acceso es solo para probar el panel en tu navegador. No protege datos en un sitio público.</p>
+<label>Usuario<input id="user" autocomplete="username" value="efracio"></label><br>
+<label>Clave de prueba<input id="pass" type="password" autocomplete="current-password" placeholder="Ingresa la clave de prueba"></label>
+<p><button id="enter">Entrar al panel</button></p><p id="loginmsg" class="hint"></p></div>
+<div id="app">
+<div class="notice"><b>Modo de prueba local.</b> Los cambios se guardan en este navegador y puedes exportarlos como JSON. Esta página estática no puede publicar cambios automáticamente ni ofrecer autenticación segura. No escribas contraseñas reales ni información sensible.</div>
+<p class="hint">Edita los campos y pulsa “Guardar en este navegador”. Para aplicar los cambios al sitio público, exporta el JSON y actualiza el contenido del repositorio de GitHub.</p>
+<section class="panel"><h2>Perfil</h2><div class="fields"><label>Nombre<textarea data-section="Perfil" data-field="Nombre" rows="2"></textarea></label><label>Cargo / afiliación<textarea data-section="Perfil" data-field="Cargo / afiliación" rows="2"></textarea></label><label>Biografía<textarea data-section="Perfil" data-field="Biografía" rows="2"></textarea></label><label>Correo institucional<textarea data-section="Perfil" data-field="Correo institucional" rows="2"></textarea></label><label>Fotografía (URL)<textarea data-section="Perfil" data-field="Fotografía (URL)" rows="2"></textarea></label></div></section><section class="panel"><h2>Investigación</h2><div class="fields"><label>Líneas de investigación<textarea data-section="Investigación" data-field="Líneas de investigación" rows="2"></textarea></label><label>Proyectos<textarea data-section="Investigación" data-field="Proyectos" rows="2"></textarea></label><label>Palabras clave<textarea data-section="Investigación" data-field="Palabras clave" rows="2"></textarea></label></div></section><section class="panel"><h2>Publicaciones</h2><div class="fields"><label>Título<textarea data-section="Publicaciones" data-field="Título" rows="2"></textarea></label><label>Autores<textarea data-section="Publicaciones" data-field="Autores" rows="2"></textarea></label><label>Revista / editorial<textarea data-section="Publicaciones" data-field="Revista / editorial" rows="2"></textarea></label><label>Año<textarea data-section="Publicaciones" data-field="Año" rows="2"></textarea></label><label>DOI / URL<textarea data-section="Publicaciones" data-field="DOI / URL" rows="2"></textarea></label></div></section><section class="panel"><h2>Perfiles científicos</h2><div class="fields"><label>ORCID<textarea data-section="Perfiles científicos" data-field="ORCID" rows="2"></textarea></label><label>Scopus<textarea data-section="Perfiles científicos" data-field="Scopus" rows="2"></textarea></label><label>Google Scholar<textarea data-section="Perfiles científicos" data-field="Google Scholar" rows="2"></textarea></label><label>CTI Vitae<textarea data-section="Perfiles científicos" data-field="CTI Vitae" rows="2"></textarea></label><label>RENACYT<textarea data-section="Perfiles científicos" data-field="RENACYT" rows="2"></textarea></label></div></section>
+<div class="panel"><h2>Gestión de datos</h2><button id="save">Guardar en este navegador</button><button class="secondary" id="export">Exportar datos JSON</button><button class="secondary" id="import">Importar JSON</button><input id="file" type="file" accept="application/json" hidden><button class="warn" id="logout">Cerrar sesión</button><span class="status" id="status"></span></div>
+</div></main>
+<script>
+const INITIAL={
+  "Perfil": {
+    "Nombre": "Efracio Mamani Flores",
+    "Cargo / afiliación": "Investigador · Universidad Nacional Jorge Basadre Grohmann",
+    "Biografía": "",
+    "Correo institucional": "",
+    "Fotografía (URL)": ""
+  },
+  "Investigación": {
+    "Líneas de investigación": "",
+    "Proyectos": "",
+    "Palabras clave": ""
+  },
+  "Publicaciones": {
+    "Título": "",
+    "Autores": "",
+    "Revista / editorial": "",
+    "Año": "",
+    "DOI / URL": ""
+  },
+  "Perfiles científicos": {
+    "ORCID": "https://orcid.org/0000-0001-7018-3779",
+    "Scopus": "https://www.scopus.com/authid/detail.uri?authorId=57104583400",
+    "Google Scholar": "https://scholar.google.com/citations?user=b6QsvFgAAAAJ&hl=en",
+    "CTI Vitae": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=48543",
+    "RENACYT": "https://servicio-renacyt.concytec.gob.pe/ficha-renacyt/?idInvestigador=48543"
+  }
+};
+const KEY="site-admin-efracio-academic-v1";
+const $=s=>document.querySelector(s);
+const fields=[...document.querySelectorAll("textarea[data-section]")];
+function populate(obj){fields.forEach(el=>el.value=(obj?.[el.dataset.section]?.[el.dataset.field]??""));}
+function collect(){const out={};fields.forEach(el=>{out[el.dataset.section]??={};out[el.dataset.section][el.dataset.field]=el.value;});return out;}
+populate(JSON.parse(localStorage.getItem(KEY)||"null")||INITIAL);
+$("#enter").onclick=()=>{if($("#user").value.trim()==="efracio" && $("#pass").value.length>=4){$("#login").style.display="none";$("#app").style.display="block";$("#loginmsg").textContent="";}else $("#loginmsg").textContent="Usuario no válido o clave de prueba demasiado corta. Usa el usuario mostrado y una clave de al menos 4 caracteres."; };
+$("#save").onclick=()=>{localStorage.setItem(KEY,JSON.stringify(collect()));$("#status").textContent="Guardado en este navegador.";}
+$("#export").onclick=()=>{const blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="efracio-academic-contenido.json";a.click();URL.revokeObjectURL(a.href);$("#status").textContent="JSON exportado.";}
+$("#import").onclick=()=>$("#file").click();
+$("#file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());populate(obj);$("#status").textContent="Archivo cargado; pulsa Guardar.";}catch{$("#status").textContent="El JSON no es válido.";}};
+$("#logout").onclick=()=>{$("#app").style.display="none";$("#login").style.display="block";$("#pass").value="";};
+</script></body></html>
