@@ -5,6 +5,12 @@
       "code": "21.06433",
       "semester": "2027-I",
       "syllabus": "/efracio-academic/courses/files/Silabo-solido3.pdf"
+    },
+    {
+      "name": "Methods of Electronic Structure",
+      "code": "21.084E9",
+      "semester": "2026 - II",
+      "syllabus": "/efracio-academic/courses/files/silabo-DFT-2026.pdf"
     }
   ]
 }
