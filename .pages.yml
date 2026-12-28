@@ -1,0 +1,37 @@
+media:
+  input: courses/files
+  output: /efracio-academic/courses/files
+
+content:
+  - name: courses
+    label: Cursos
+    type: file
+    path: courses/courses.json
+    format: json
+    fields:
+      - name: courses
+        label: Cursos
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: name, label: Nombre del curso, type: string, required: true }
+          - { name: code, label: Código, type: string }
+          - { name: semester, label: "Semestre (ej. 2027-I)", type: string }
+          - { name: description, label: Descripción, type: text }
+          - { name: syllabus, label: Sílabo (PDF), type: file }
+          - name: slides
+            label: Diapositivas
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Título, type: string }
+              - { name: file, label: Archivo, type: file }
+          - name: tasks
+            label: Tareas
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Título, type: string }
+              - { name: due, label: Fecha de entrega, type: string }
+              - { name: file, label: Archivo, type: file }
